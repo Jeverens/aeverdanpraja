@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paket untuk Praja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-night-top: #070b1a;
+      --bg-night-mid: #101936;
+      --bg-night-low: #172347;
+      --hill-dark: #091224;
+      --hill-mid: #0e1b33;
+      --crimson-dark: #7d1526;
+      --crimson-main: #b51f37;
+      --crimson-light: #d93852;
+      --gold-main: #e6be6a;
+      --gold-bright: #f7dc9c;
+      --paper-bg: #fbf6ec;
+      --paper-border: #e5c88b;
+      --ink-light: #f4f6fb;
+      --ink-muted: #b6c2de;
+      --ink-dark: #25221e;
+      --ink-soft: #5c554c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050814;
+      color: var(--ink-light);
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--bg-night-top) 0%, var(--bg-night-mid) 56%, var(--bg-night-low) 100%);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+    }
+
+    .sky-stars {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .twinkle-star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff7df;
+      box-shadow: 0 0 8px rgba(255, 240, 194, 0.85);
+      animation: starTwinkle ease-in-out infinite;
+    }
+
+    .sparkle-four {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+      animation: sparklePulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.82); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    @keyframes sparklePulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.18) rotate(15deg); }
+    }
+
+    @keyframes grassSwayLeft {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(5.5deg); }
+    }
+
+    @keyframes grassSwayRight {
+      0%, 100% { transform: rotate(4.5deg); }
+      50% { transform: rotate(-5deg); }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes floatUpLove {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.92);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.92;
+      }
+      85% {
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(var(--drift-x, 0px), -122vh, 0) scale(1.04);
+        opacity: 0;
+      }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes starGlowPulse {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.28);
+      }
+    }
+
+    .ferris-star-shine {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starGlowPulse 2.4s ease-in-out infinite;
+    }
+
+    .grass-blade-left {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: grassSwayLeft 2.4s ease-in-out infinite;
+    }
+
+    .grass-blade-right {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: grassSwayRight 2.7s ease-in-out infinite;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 36px 22px 28px;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    .stage.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    /* STAGE 1: KADO MERAH MALAM HARI */
+    .gift-stage-top {
+      margin-top: 24px;
+      text-align: center;
+      z-index: 5;
+      animation: popIn 0.55s ease both;
+    }
+
+    .gift-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    .gift-subtitle {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .gift-center {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      width: 100%;
+      z-index: 6;
+    }
+
+    .gift-box-btn {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatGentle 3.2s ease-in-out infinite;
+      transition: transform 0.22s ease;
+    }
+
+    .gift-box-btn:active {
+      transform: scale(0.95);
+    }
+
+    .gift-glow {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 56, 82, 0.28) 0%, rgba(230, 190, 106, 0.14) 45%, transparent 72%);
+      pointer-events: none;
+      filter: blur(6px);
+    }
+
+    .open-gift-btn {
+      margin-top: 22px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 220, 156, 0.45);
+      background: linear-gradient(135deg, var(--crimson-main) 0%, var(--crimson-dark) 100%);
+      color: #fff6e0;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(125, 21, 38, 0.45);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .open-gift-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* STAGE 2: BIANGLALA NAPAK TANAH */
+    #stage2 {
+      padding: 0;
+      justify-content: flex-end;
+    }
+
+    .ferris-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 76%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 4;
+    }
+
+    .ferris-svg {
+      width: 100%;
+      height: 100%;
+      max-width: 480px;
+      overflow: visible;
+    }
+
+    .cabin-hit {
+      cursor: pointer;
+    }
+
+    .cabin-card-frame {
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .cabin-hit:hover .cabin-card-frame,
+    .cabin-hit:active .cabin-card-frame {
+      filter: brightness(1.08);
+    }
+
+    .ferris-caption-card {
+      position: relative;
+      z-index: 8;
+      width: calc(100% - 32px);
+      margin: 0 auto 18px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(11, 19, 39, 0.9);
+      border: 1px solid rgba(230, 190, 106, 0.28);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .caption-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      margin-bottom: 6px;
+    }
+
+    .caption-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-light);
+      font-weight: 500;
+    }
+
+    .stage2-progress-wrap {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stage2-progress-wrap.visible {
+      display: flex;
+    }
+
+    .stage2-progress-label {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .stage2-progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .stage2-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold-main), var(--crimson-light));
+      transition: width linear;
+    }
+
+    /* STAGE 3: JAM ANALOG 12 MALAM & ALIRAN TEKS */
+    #stage3 {
+      justify-content: center;
+      padding: 32px 24px;
+    }
+
+    .clock-phase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      width: 100%;
+      animation: popIn 0.45s ease both;
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(230, 190, 106, 0.16);
+      border: 1px solid rgba(230, 190, 106, 0.42);
+      color: var(--gold-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+    }
+
+    .digital-time-readout {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-light);
+      margin-bottom: 22px;
+    }
+
+    .analog-clock-svg {
+      width: 220px;
+      height: 220px;
+      filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.55));
+    }
+
+    .clock-status-text {
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .midnight-love-phase {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .midnight-love-phase.active {
+      display: flex;
+    }
+
+    .love-stream-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .rising-love-item {
+      position: absolute;
+      bottom: -48px;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 700;
+      color: #ffd6e2;
+      text-shadow: 0 0 16px rgba(255, 122, 162, 0.65);
+      white-space: nowrap;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: floatUpLove var(--dur, 4.6s) linear forwards;
+    }
+
+    .midnight-center-card {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px 26px;
+      border-radius: 26px;
+      background: rgba(8, 13, 30, 0.72);
+      border: 1px solid rgba(255, 214, 226, 0.24);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      max-width: 340px;
+      animation: popIn 0.5s ease both;
+    }
+
+    .midnight-sub-top {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    .midnight-hero-word {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: #ffffff;
+      text-shadow: 0 0 26px rgba(255, 138, 174, 0.7);
+    }
+
+    .midnight-sub-bottom {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* STAGE 4: SURAT PENGANTAR TIDUR */
+    #stage4 {
+      justify-content: center;
+      padding: 24px 18px;
+      overflow-y: auto;
+    }
+
+    .letter-card {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-height: 90%;
+      overflow-y: auto;
+      background: var(--paper-bg);
+      color: var(--ink-dark);
+      border-radius: 24px;
+      border: 2px solid var(--paper-border);
+      padding: 26px 22px 24px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.55s ease both;
+    }
+
+    .letter-card::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .letter-card::-webkit-scrollbar-thumb {
+      background: rgba(92, 85, 76, 0.25);
+      border-radius: 999px;
+    }
+
+    .letter-heading {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--crimson-dark);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(125, 21, 38, 0.14);
+    }
+
+    .letter-greeting {
+      margin-top: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .letter-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      font-size: 14px;
+      line-height: 1.68;
+      font-weight: 400;
+      color: var(--ink-soft);
+    }
+
+    .letter-footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(125, 21, 38, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .letter-sign {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .replay-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--crimson-main) 0%, var(--crimson-dark) 100%);
+      color: #fff8e7;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(125, 21, 38, 0.3);
+      transition: transform 0.16s ease;
+    }
+
+    .replay-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* MODAL PREVIEW FOTO SAAT DIKLIK */
+    .photo-preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 9, 20, 0.78);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .photo-preview-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .photo-preview-card {
+      width: 100%;
+      max-width: 356px;
+      border-radius: 22px;
+      background: rgba(13, 23, 48, 0.96);
+      border: 1.5px solid rgba(230, 190, 106, 0.45);
+      padding: 16px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+      text-align: center;
+      animation: popIn 0.32s ease both;
+    }
+
+    .photo-preview-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #14223f;
+      border: 1px solid rgba(247, 220, 156, 0.25);
+    }
+
+    .photo-preview-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-preview-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .photo-preview-quote {
+      margin-top: 6px;
+      font-size: 14px;
+      line-height: 1.55;
+      font-weight: 500;
+      color: var(--ink-light);
+    }
+
+    .photo-preview-actions {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .photo-next-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--crimson-main) 0%, var(--crimson-dark) 100%);
+      color: #fff8e7;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(125, 21, 38, 0.35);
+    }
+
+    /* LAPISAN EFEK KONFETI & KEMBANG API */
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div class="sky-stars" id="skyStars"></div>
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- MODAL PREVIEW FOTO SAAT DIKLIK -->
+    <div class="photo-preview-modal" id="photoPreviewModal" role="dialog" aria-modal="true" aria-label="Detail Foto">
+      <div class="photo-preview-card">
+        <div class="photo-preview-img-wrap">
+          <img class="photo-preview-img" id="photoPreviewImg" src="" alt="Foto Kenangan" />
+        </div>
+        <span class="photo-preview-tag" id="photoPreviewTag">momen</span>
+        <p class="photo-preview-quote" id="photoPreviewQuote"></p>
+        <div class="photo-preview-actions">
+          <button class="photo-next-btn" id="photoNextBtn" type="button">lanjut ke jam 12 malam</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 1: KADO MERAH BERPITA EMAS -->
+    <section class="stage active" id="stage1" aria-label="Pembuka Kado">
+      <div class="gift-stage-top">
+        <h1 class="gift-title">paket untuk praja</h1>
+        <p class="gift-subtitle">ada kejutan kecil di malam hari untukmu</p>
+      </div>
+
+      <div class="gift-center">
+        <div class="gift-glow"></div>
+        <button class="gift-box-btn" id="giftBoxBtn" type="button" aria-label="Buka kado merah">
+          <svg viewBox="0 0 200 200" width="192" height="192" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="176" rx="58" ry="11" fill="rgba(0,0,0,0.45)" />
+
+            <!-- Pita Bawah -->
+            <path d="M90 88H110V168H90V88Z" fill="#E6BE6A" />
+            <path d="M40 116H160V132H40V116Z" fill="#E6BE6A" />
+
+            <!-- Badan Kotak Kado Merah -->
+            <rect x="40" y="88" width="120" height="80" rx="10" fill="#B51F37" />
+            <rect x="40" y="88" width="24" height="80" rx="8" fill="#8C1629" opacity="0.55" />
+            <rect x="90" y="88" width="20" height="80" fill="#E6BE6A" />
+            <rect x="40" y="118" width="120" height="14" fill="#E6BE6A" />
+
+            <!-- Tutup Kotak Kado Merah -->
+            <rect x="31" y="62" width="138" height="30" rx="9" fill="#C92842" />
+            <rect x="31" y="62" width="26" height="30" rx="8" fill="#94172B" opacity="0.45" />
+            <rect x="89" y="62" width="22" height="30" fill="#F2CF82" />
+
+            <!-- Pita Kupu-Kupu Emas -->
+            <path d="M100 62C84 42 54 38 50 53C47 64 72 67 100 62Z" fill="#F7DC9C" stroke="#CFA146" stroke-width="2.5" />
+            <path d="M100 62C116 42 146 38 150 53C153 64 128 67 100 62Z" fill="#F7DC9C" stroke="#CFA146" stroke-width="2.5" />
+            <circle cx="100" cy="61" r="8" fill="#E6BE6A" stroke="#B88832" stroke-width="2" />
+          </svg>
+        </button>
+
+        <button class="open-gift-btn" id="openGiftBtn" type="button">buka kado</button>
+      </div>
+
+      <div style="height: 8px;"></div>
+    </section>
+
+    <!-- STAGE 2: BIANGLALA FOTO NAPAK TANAH -->
+    <section class="stage" id="stage2" aria-label="Bianglala Kenangan">
+      <div class="ferris-canvas-wrap">
+        <svg class="ferris-svg" id="ferrisSvg" viewBox="0 0 480 600" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hillBackGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#132547" />
+              <stop offset="100%" stop-color="#091224" />
+            </linearGradient>
+            <linearGradient id="hillFrontGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0c1933" />
+              <stop offset="100%" stop-color="#050b17" />
+            </linearGradient>
+            <clipPath id="photoClip0">
+              <rect x="-37" y="-31" width="74" height="62" rx="8" />
+            </clipPath>
+            <clipPath id="photoClip1">
+              <rect x="-37" y="-31" width="74" height="62" rx="8" />
+            </clipPath>
+            <clipPath id="photoClip2">
+              <rect x="-37" y="-31" width="74" height="62" rx="8" />
+            </clipPath>
+            <clipPath id="photoClip3">
+              <rect x="-37" y="-31" width="74" height="62" rx="8" />
+            </clipPath>
+            <clipPath id="photoClip4">
+              <rect x="-37" y="-31" width="74" height="62" rx="8" />
+            </clipPath>
+            <clipPath id="photoClip5">
+              <rect x="-37" y="-31" width="74" height="62" rx="8" />
+            </clipPath>
+          </defs>
+
+          <!-- Bintang Bersinar di Langit Bianglala -->
+          <g fill="#FFF7D6">
+            <path class="ferris-star-shine" style="animation-delay: 0s;" d="M68 78 L71.5 86.5 L80 89 L71.5 91.5 L68 100 L64.5 91.5 L56 89 L64.5 86.5 Z" />
+            <path class="ferris-star-shine" style="animation-delay: 0.6s;" d="M402 68 L405 75 L412 77 L405 79 L402 86 L399 79 L392 77 L399 75 Z" />
+            <path class="ferris-star-shine" style="animation-delay: 1.1s;" d="M114 166 L116.5 171.5 L122 173 L116.5 174.5 L114 180 L111.5 174.5 L106 173 L111.5 171.5 Z" />
+            <path class="ferris-star-shine" style="animation-delay: 1.6s;" d="M376 154 L378.5 159.5 L384 161 L378.5 162.5 L376 168 L373.5 162.5 L368 161 L373.5 159.5 Z" />
+            <circle class="ferris-star-shine" style="animation-delay: 0.4s;" cx="192" cy="64" r="2.8" />
+            <circle class="ferris-star-shine" style="animation-delay: 1.3s;" cx="298" cy="58" r="2.5" />
+          </g>
+
+          <!-- Bukit Latar Belakang -->
+          <path d="M-20 510 Q130 452 260 492 T500 478 L500 600 L-20 600 Z" fill="url(#hillBackGrad)" />
+
+          <!-- Kaki Penyangga Bianglala Napak Tanah -->
+          <g id="ferrisStand" stroke="#E6BE6A" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Kaki Kiri & Kanan Menancap ke Tanah -->
+            <line x1="240" y1="244" x2="120" y2="546" stroke-width="11" />
+            <line x1="240" y1="244" x2="360" y2="546" stroke-width="11" />
+            <!-- Palang Penguat Penyangga -->
+            <line x1="174" y1="414" x2="306" y2="414" stroke-width="7.5" />
+            <line x1="148" y1="482" x2="332" y2="482" stroke-width="7.5" />
+            <!-- Tapak Kaki Menyatu di Tanah -->
+            <rect x="100" y="541" width="42" height="10" rx="4" fill="#E6BE6A" stroke="none" />
+            <rect x="338" y="541" width="42" height="10" rx="4" fill="#E6BE6A" stroke="none" />
+          </g>
+
+          <!-- Roda Bianglala Berputar -->
+          <g id="ferrisWheelRotor" transform="translate(240, 244)">
+            <circle cx="0" cy="0" r="162" fill="none" stroke="#D93852" stroke-width="6" />
+            <circle cx="0" cy="0" r="130" fill="none" stroke="#E6BE6A" stroke-width="2" stroke-dasharray="6 6" opacity="0.7" />
+            <g stroke="#E6BE6A" stroke-width="2.5" opacity="0.85">
+              <line x1="0" y1="-162" x2="0" y2="162" />
+              <line x1="-162" y1="0" x2="162" y2="0" />
+              <line x1="-114.55" y1="-114.55" x2="114.55" y2="114.55" />
+              <line x1="114.55" y1="-114.55" x2="-114.55" y2="114.55" />
+            </g>
+            <circle cx="0" cy="0" r="13" fill="#E6BE6A" stroke="#7D1526" stroke-width="3" />
+          </g>
+
+          <!-- Kabin Foto (Posisi Diperbarui per Frame, Konten Tetap Tegak) -->
+          <g id="ferrisCabinsGroup"></g>
+
+          <!-- Bukit Depan & Rumput Malam Bergoyang -->
+          <path d="M-20 532 Q125 498 255 534 T500 520 L500 600 L-20 600 Z" fill="url(#hillFrontGrad)" />
+          <line x1="0" y1="532" x2="480" y2="532" stroke="#294878" stroke-width="1.5" opacity="0.55" />
+
+          <!-- Rumpun Rumput Kiri -->
+          <g transform="translate(54, 534)">
+            <path class="grass-blade-left" d="M0 0 Q-10 -18 -18 -28 Q-6 -16 2 0 Z" fill="#296954" />
+            <path class="grass-blade-right" d="M4 0 Q2 -22 -3 -34 Q7 -20 8 0 Z" fill="#37876c" />
+            <path class="grass-blade-left" d="M8 0 Q15 -18 22 -26 Q14 -14 11 0 Z" fill="#235947" />
+          </g>
+
+          <!-- Rumpun Rumput Tengah-Kiri -->
+          <g transform="translate(114, 528)">
+            <path class="grass-blade-right" d="M0 0 Q-8 -15 -14 -24 Q-4 -14 2 0 Z" fill="#2c7059" />
+            <path class="grass-blade-left" d="M5 0 Q8 -18 14 -27 Q9 -15 8 0 Z" fill="#3a8e72" />
+          </g>
+
+          <!-- Rumpun Rumput Tengah-Kanan -->
+          <g transform="translate(362, 532)">
+            <path class="grass-blade-left" d="M0 0 Q-9 -17 -16 -27 Q-5 -15 2 0 Z" fill="#286652" />
+            <path class="grass-blade-right" d="M5 0 Q4 -21 0 -32 Q9 -19 9 0 Z" fill="#388a6e" />
+            <path class="grass-blade-left" d="M10 0 Q17 -16 23 -24 Q15 -12 13 0 Z" fill="#225746" />
+          </g>
+
+          <!-- Rumpun Rumput Kanan -->
+          <g transform="translate(424, 526)">
+            <path class="grass-blade-right" d="M0 0 Q-8 -16 -14 -25 Q-4 -14 3 0 Z" fill="#2b6e58" />
+            <path class="grass-blade-left" d="M6 0 Q11 -19 17 -28 Q11 -15 9 0 Z" fill="#398c70" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="ferris-caption-card">
+        <span class="caption-tag" id="captionTag">malam ini</span>
+        <p class="caption-text" id="captionText">ketuk salah satu foto di bianglala biar terbang jadi bintang.</p>
+        <div class="stage2-progress-wrap" id="stage2ProgressWrap">
+          <span class="stage2-progress-label" id="stage2ProgressLabel">menuju pukul 12 malam...</span>
+          <div class="stage2-progress-track">
+            <div class="stage2-progress-fill" id="stage2ProgressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: JAM ANALOG 12 MALAM & ALIRAN TEKS -->
+    <section class="stage" id="stage3" aria-label="Jam Tengah Malam">
+      <div class="clock-phase" id="clockPhase">
+        <div class="clock-pill">menuju tengah malam</div>
+        <div class="digital-time-readout" id="digitalTimeReadout">11:59 PM</div>
+
+        <svg class="analog-clock-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="110" cy="110" r="98" fill="#fbf6ec" stroke="#d93852" stroke-width="8" />
+          <circle cx="110" cy="110" r="88" fill="none" stroke="#e6be6a" stroke-width="2" />
+
+          <g id="clockTicks"></g>
+
+          <text x="110" y="38" text-anchor="middle" fill="#7d1526" font-size="14" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">12</text>
+          <text x="184" y="115" text-anchor="middle" fill="#25221e" font-size="14" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">3</text>
+          <text x="110" y="191" text-anchor="middle" fill="#25221e" font-size="14" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">6</text>
+          <text x="36" y="115" text-anchor="middle" fill="#25221e" font-size="14" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">9</text>
+
+          <!-- Jarum Jam & Jarum Menit Berputar Menuju 12:00 -->
+          <g id="hourHandGroup" transform="translate(110, 110) rotate(-30)">
+            <line x1="0" y1="12" x2="0" y2="-48" stroke="#25221e" stroke-width="6" stroke-linecap="round" />
+          </g>
+          <g id="minuteHandGroup" transform="translate(110, 110) rotate(-6)">
+            <line x1="0" y1="16" x2="0" y2="-70" stroke="#b51f37" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <circle cx="110" cy="110" r="7" fill="#e6be6a" stroke="#7d1526" stroke-width="2.5" />
+        </svg>
+
+        <p class="clock-status-text" id="clockStatusText">jarum jam sedang berputar ke pukul 12:00...</p>
+      </div>
+
+      <div class="midnight-love-phase" id="midnightLovePhase">
+        <div class="love-stream-layer" id="loveStreamLayer"></div>
+        <div class="midnight-center-card">
+          <div class="midnight-sub-top">tepat pukul 12 malam</div>
+          <div class="midnight-hero-word">i love you</div>
+          <div class="midnight-sub-bottom">selamat malam, praja</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: SURAT PENGANTAR TIDUR -->
+    <section class="stage" id="stage4" aria-label="Surat Pengantar Tidur">
+      <article class="letter-card">
+        <h2 class="letter-heading">Surat Pengantar Tidur</h2>
+        <p class="letter-greeting">untuk praja,</p>
+
+        <div class="letter-body">
+          <p>selamat tidur yaa, nduttt. jangan lupa istirahat yang cukup, hari ini kamu udah berusaha melewati banyak hal, sekarang waktunya kamu istirahat. gak perlu terlalu mikirin hal-hal yang bikin kepala kamu penuh.</p>
+          <p>kalo hari ini ada sesuatu yang bikin kamu capek, sedih, atau bad mood, semoga besok semuanya bisa lebih baik yaa. jangan terlalu keras sama diri sendiri, ndut. kamu gak harus selalu kuat, gak harus selalu baik-baik aja. sesekali istirahat juga gak apa-apa.</p>
+          <p>semoga malam ini kamu tidur nyenyak, mimpi indah, besok bangun dengan perasaan lebih bahagia. jangan lupa berdoa sebelum tidur, jaga kesehatan, jangan begadang terus yaa. good night, ndut. semoga hal-hal baik selalu datang ke kamu. sleep well, my favorite person.</p>
+        </div>
+
+        <div class="letter-footer">
+          <span class="letter-sign">tertanda Aever</span>
+          <button class="replay-btn" id="replayBtn" type="button">ulang dari awal</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const AUDIO_URL = "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/refs/heads/main/ssstik.io_1797912465372.mp3";
+
+      const PHOTO_ITEMS = [
+        {
+          url: "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/main/39ea20e5f83043434f5c2eacdda2f6e3.jpg",
+          label: "01",
+          sweetWord: "terima kasih sudah bertahan sampai sejauh ini."
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/main/4c104906e566cec8e588a5090088a924.jpg",
+          label: "02",
+          sweetWord: "setiap langkah kecilmu selalu berarti."
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/main/4c1ad8e4464bde1d3bfe7ca0bd59e147.jpg",
+          label: "03",
+          sweetWord: "malam ini milikmu untuk beristirahat tenang."
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/main/1f5bb3e201c2ec61342ea0538d91d172.jpg",
+          label: "04",
+          sweetWord: "kamu gak harus selalu kuat setiap waktu."
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/main/4f2b013f9a0cf29edbf1aa6de8c38a08.jpg",
+          label: "05",
+          sweetWord: "semoga besok dipenuhi hal-hal baik untukmu."
+        },
+        {
+          url: "https://raw.githubusercontent.com/Jeverens/aeverdanpraja/main/5a7a6e4bcf10cf0747ca7081d417e635.jpg",
+          label: "06",
+          sweetWord: "tidur yang nyenyak yaa, my favorite person."
+        }
+      ];
+
+      const bgAudio = new Audio();
+      bgAudio.src = AUDIO_URL;
+      bgAudio.loop = true;
+      bgAudio.preload = "auto";
+      bgAudio.volume = 0.72;
+
+      let audioStarted = false;
+      function tryStartAudio() {
+        if (audioStarted) return;
+        bgAudio.play().then(() => {
+          audioStarted = true;
+        }).catch(() => {});
+      }
+
+      document.addEventListener("pointerdown", tryStartAudio, { passive: true });
+
+      const stages = {
+        1: document.getElementById("stage1"),
+        2: document.getElementById("stage2"),
+        3: document.getElementById("stage3"),
+        4: document.getElementById("stage4")
+      };
+
+      let currentStage = 1;
+      let wheelAngle = 0;
+      let wheelRafId = null;
+      let stage2TransitionTimer = null;
+      let stage3ClockRaf = null;
+      let stage3LoveInterval = null;
+      let stage3ToStage4Timer = null;
+
+      function clearAllTimers() {
+        if (wheelRafId) {
+          cancelAnimationFrame(wheelRafId);
+          wheelRafId = null;
+        }
+        if (stage2TransitionTimer) {
+          clearTimeout(stage2TransitionTimer);
+          stage2TransitionTimer = null;
+        }
+        if (stage3ClockRaf) {
+          cancelAnimationFrame(stage3ClockRaf);
+          stage3ClockRaf = null;
+        }
+        if (stage3LoveInterval) {
+          clearInterval(stage3LoveInterval);
+          stage3LoveInterval = null;
+        }
+        if (stage3ToStage4Timer) {
+          clearTimeout(stage3ToStage4Timer);
+          stage3ToStage4Timer = null;
+        }
+      }
+
+      function showStage(stageNum) {
+        clearAllTimers();
+        currentStage = stageNum;
+
+        Object.keys(stages).forEach((key) => {
+          const num = Number(key);
+          stages[num].classList.toggle("active", num === stageNum);
+        });
+
+        if (stageNum === 2) {
+          initStage2();
+        } else if (stageNum === 3) {
+          initStage3();
+        } else if (stageNum === 4) {
+          const loveLayer = document.getElementById("loveStreamLayer");
+          if (loveLayer) loveLayer.innerHTML = "";
+        }
+      }
+
+      // Bintang Latar Belakang
+      (function populateSkyStars() {
+        const sky = document.getElementById("skyStars");
+        if (!sky) return;
+        for (let i = 0; i < 38; i++) {
+          const dot = document.createElement("span");
+          dot.className = "twinkle-star";
+          const size = (Math.random() * 2.2 + 1.2).toFixed(1);
+          dot.style.width = size + "px";
+          dot.style.height = size + "px";
+          dot.style.left = (Math.random() * 96 + 2).toFixed(1) + "%";
+          dot.style.top = (Math.random() * 72 + 2).toFixed(1) + "%";
+          dot.style.animationDuration = (Math.random() * 2.4 + 1.8).toFixed(1) + "s";
+          dot.style.animationDelay = (Math.random() * 2.5).toFixed(1) + "s";
+          sky.appendChild(dot);
+        }
+      })();
+
+      // Canvas Efek Konfeti & Kembang Api Bintang
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      let particles = [];
+      let fxRafId = null;
+
+      function resizeFxCanvas() {
+        const shell = document.getElementById("appShell");
+        if (!shell || !fxCanvas) return;
+        const rect = shell.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        fxCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        fxCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resizeFxCanvas);
+      resizeFxCanvas();
+
+      function drawStarShape(ctx, cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        ctx.closePath();
+      }
+
+      function spawnGiftConfetti() {
+        resizeFxCanvas();
+        const shell = document.getElementById("appShell").getBoundingClientRect();
+        const originX = shell.width * 0.5;
+        const originY = shell.height * 0.48;
+        const palette = ["#F7DC9C", "#E6BE6A", "#FF6B8B", "#D93852", "#8FD3FF", "#FFFFFF"];
+
+        for (let i = 0; i < 68; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 6.5 + 2.2;
+          particles.push({
+            kind: i % 3 === 0 ? "star" : "rect",
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2.6,
+            gravity: 0.14,
+            drag: 0.985,
+            size: Math.random() * 6 + 4,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.18,
+            color: palette[i % palette.length],
+            alpha: 1,
+            decay: 0.013 + Math.random() * 0.008
+          });
+        }
+        startFxLoop();
+      }
+
+      function spawnPhotoFirework(x, y) {
+        resizeFxCanvas();
+        const palette = ["#F7DC9C", "#FFE8B0", "#FF85A1", "#FFD166", "#A8E6CF", "#FFFFFF"];
+        for (let i = 0; i < 54; i++) {
+          const angle = (Math.PI * 2 * i) / 54 + (Math.random() - 0.5) * 0.15;
+          const speed = Math.random() * 5.2 + 1.8;
+          particles.push({
+            kind: i % 2 === 0 ? "star" : "spark",
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.07,
+            drag: 0.975,
+            size: Math.random() * 6.5 + 3.5,
+            rotation: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            color: palette[i % palette.length],
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.008
+          });
+        }
+        startFxLoop();
+      }
+
+      function startFxLoop() {
+        if (fxRafId) return;
+        const step = () => {
+          const shell = document.getElementById("appShell").getBoundingClientRect();
+          fxCtx.clearRect(0, 0, shell.width, shell.height);
+
+          const next = [];
+          for (const p of particles) {
+            p.vx *= p.drag;
+            p.vy = p.vy * p.drag + p.gravity;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rotation += p.vRot;
+            p.alpha -= p.decay;
+
+            if (p.alpha > 0.02) {
+              fxCtx.save();
+              fxCtx.globalAlpha = Math.max(0, p.alpha);
+              fxCtx.translate(p.x, p.y);
+              fxCtx.rotate(p.rotation);
+              fxCtx.fillStyle = p.color;
+
+              if (p.kind === "star") {
+                drawStarShape(fxCtx, 0, 0, 5, p.size, p.size * 0.45);
+                fxCtx.fill();
+              } else if (p.kind === "spark") {
+                fxCtx.beginPath();
+                fxCtx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+                fxCtx.fill();
+              } else {
+                fxCtx.fillRect(-p.size * 0.6, -p.size * 0.35, p.size * 1.2, p.size * 0.7);
+              }
+              fxCtx.restore();
+              next.push(p);
+            }
+          }
+
+          particles = next;
+          if (particles.length > 0) {
+            fxRafId = requestAnimationFrame(step);
+          } else {
+            fxRafId = null;
+            fxCtx.clearRect(0, 0, shell.width, shell.height);
+          }
+        };
+        fxRafId = requestAnimationFrame(step);
+      }
+
+      // Stage 1 Trigger
+      function handleOpenGift() {
+        tryStartAudio();
+        spawnGiftConfetti();
+        setTimeout(() => {
+          showStage(2);
+        }, 520);
+      }
+
+      document.getElementById("giftBoxBtn").addEventListener("click", handleOpenGift);
+      document.getElementById("openGiftBtn").addEventListener("click", handleOpenGift);
+
+      // Stage 2: Bianglala Foto
+      const cabinsGroup = document.getElementById("ferrisCabinsGroup");
+      const rotorEl = document.getElementById("ferrisWheelRotor");
+      const captionTagEl = document.getElementById("captionTag");
+      const captionTextEl = document.getElementById("captionText");
+      const progressWrapEl = document.getElementById("stage2ProgressWrap");
+      const progressLabelEl = document.getElementById("stage2ProgressLabel");
+      const progressFillEl = document.getElementById("stage2ProgressFill");
+
+      const WHEEL_CX = 240;
+      const WHEEL_CY = 244;
+      const WHEEL_RADIUS = 162;
+      const cabinContainers = [];
+
+      function buildCabinsOnce() {
+        if (!cabinsGroup || cabinContainers.length > 0) return;
+
+        PHOTO_ITEMS.forEach((item, idx) => {
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.classList.add("cabin-hit");
+          g.setAttribute("role", "button");
+          g.setAttribute("tabindex", "0");
+          g.setAttribute("aria-label", "Foto " + item.label);
+
+          // Tali pengait dari lingkaran roda ke atas bingkai
+          const hanger = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          hanger.setAttribute("x1", "0");
+          hanger.setAttribute("y1", "-46");
+          hanger.setAttribute("x2", "0");
+          hanger.setAttribute("y2", "-34");
+          hanger.setAttribute("stroke", "#E6BE6A");
+          hanger.setAttribute("stroke-width", "2.4");
+          g.appendChild(hanger);
+
+          // Wadah tegak agar foto tidak ikut terbalik
+          const upright = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          upright.classList.add("cabin-card-frame");
+
+          const bgFrame = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          bgFrame.setAttribute("x", "-40");
+          bgFrame.setAttribute("y", "-34");
+          bgFrame.setAttribute("width", "80");
+          bgFrame.setAttribute("height", "68");
+          bgFrame.setAttribute("rx", "10");
+          bgFrame.setAttribute("fill", "#1a294a");
+          bgFrame.setAttribute("stroke", "#E6BE6A");
+          bgFrame.setAttribute("stroke-width", "2.5");
+          upright.appendChild(bgFrame);
+
+          const fallbackSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="136" viewBox="0 0 160 136">
+              <defs>
+                <linearGradient id="g${idx}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#2b193d"/>
+                  <stop offset="100%" stop-color="#14264a"/>
+                </linearGradient>
+              </defs>
+              <rect width="160" height="136" fill="url(#g${idx})"/>
+              <circle cx="124" cy="30" r="4" fill="#f7dc9c"/>
+              <circle cx="34" cy="28" r="2.5" fill="#fff4cf"/>
+              <text x="80" y="75" text-anchor="middle" fill="#f7dc9c" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="700">${item.label}</text>
+            </svg>`
+          );
+
+          const imgEl = document.createElementNS("http://www.w3.org/2000/svg", "image");
+          imgEl.setAttribute("x", "-37");
+          imgEl.setAttribute("y", "-31");
+          imgEl.setAttribute("width", "74");
+          imgEl.setAttribute("height", "62");
+          imgEl.setAttribute("preserveAspectRatio", "xMidYMid slice");
+          imgEl.setAttribute("clip-path", `url(#photoClip${idx})`);
+          imgEl.setAttributeNS("http://www.w3.org/1999/xlink", "href", item.url);
+          imgEl.setAttribute("href", item.url);
+          imgEl.addEventListener("error", () => {
+            imgEl.setAttributeNS("http://www.w3.org/1999/xlink", "href", fallbackSvg);
+            imgEl.setAttribute("href", fallbackSvg);
+          }, { once: true });
+          upright.appendChild(imgEl);
+
+
+
+          g.appendChild(upright);
+          cabinsGroup.appendChild(g);
+          cabinContainers.push({ g, upright, item });
+
+          const onSelectCabin = () => {
+            tryStartAudio();
+            const svgEl = document.getElementById("ferrisSvg");
+            const rect = svgEl.getBoundingClientRect();
+            const ctm = upright.getScreenCTM();
+            let screenX = rect.left + rect.width * 0.5;
+            let screenY = rect.top + rect.height * 0.45;
+            if (ctm) {
+              screenX = ctm.e - rect.left;
+              screenY = ctm.f - rect.top;
+            }
+            spawnPhotoFirework(screenX, screenY);
+
+            captionTagEl.textContent = "momen " + item.label;
+            captionTextEl.textContent = item.sweetWord;
+
+            const modal = document.getElementById("photoPreviewModal");
+            const previewImg = document.getElementById("photoPreviewImg");
+            const previewTag = document.getElementById("photoPreviewTag");
+            const previewQuote = document.getElementById("photoPreviewQuote");
+            const nextBtn = document.getElementById("photoNextBtn");
+
+            if (modal && previewImg && previewTag && previewQuote) {
+              previewImg.src = item.url;
+              previewTag.textContent = "momen " + item.label;
+              previewQuote.textContent = item.sweetWord;
+              modal.classList.add("open");
+            }
+
+            progressWrapEl.classList.add("visible");
+            progressLabelEl.textContent = "membaca pesan foto, lalu beralih ke jam 12 malam...";
+            progressFillEl.style.transition = "none";
+            progressFillEl.style.width = "0%";
+
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                progressFillEl.style.transition = "width 3600ms linear";
+                progressFillEl.style.width = "100%";
+              });
+            });
+
+            const goNextStage = () => {
+              if (modal) modal.classList.remove("open");
+              if (stage2TransitionTimer) {
+                clearTimeout(stage2TransitionTimer);
+                stage2TransitionTimer = null;
+              }
+              if (currentStage === 2) {
+                showStage(3);
+              }
+            };
+
+            if (nextBtn) {
+              nextBtn.onclick = goNextStage;
+            }
+
+            if (stage2TransitionTimer) clearTimeout(stage2TransitionTimer);
+            stage2TransitionTimer = setTimeout(goNextStage, 3700);
+          };
+
+          g.addEventListener("click", onSelectCabin);
+          g.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onSelectCabin();
+            }
+          });
+        });
+      }
+
+      function updateWheelPositions() {
+        if (rotorEl) {
+          rotorEl.setAttribute("transform", `translate(${WHEEL_CX}, ${WHEEL_CY}) rotate(${wheelAngle})`);
+        }
+        const count = cabinContainers.length;
+        for (let i = 0; i < count; i++) {
+          const baseDeg = i * (360 / count) + wheelAngle;
+          const rad = (baseDeg * Math.PI) / 180;
+          const cx = WHEEL_CX + WHEEL_RADIUS * Math.cos(rad);
+          const cy = WHEEL_CY + WHEEL_RADIUS * Math.sin(rad);
+
+          const { g, upright } = cabinContainers[i];
+          g.setAttribute("transform", `translate(${cx.toFixed(2)}, ${cy.toFixed(2)})`);
+          // Memutar balik konten kabin agar foto dan teks selalu tegak
+          upright.setAttribute("transform", `rotate(${(-wheelAngle).toFixed(2)})`);
+        }
+      }
+
+      function initStage2() {
+        buildCabinsOnce();
+        captionTagEl.textContent = "malam ini";
+        captionTextEl.textContent = "ketuk salah satu foto di bianglala biar terbang jadi bintang.";
+        progressWrapEl.classList.remove("visible");
+        progressFillEl.style.transition = "none";
+        progressFillEl.style.width = "0%";
+
+        let lastTime = performance.now();
+        const tick = (now) => {
+          if (currentStage !== 2) return;
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          wheelAngle = (wheelAngle + dt * 15) % 360;
+          updateWheelPositions();
+          wheelRafId = requestAnimationFrame(tick);
+        };
+        updateWheelPositions();
+        wheelRafId = requestAnimationFrame(tick);
+      }
+
+      // Stage 3: Jam Analog ke 12:00 & Aliran "i love you"
+      (function buildClockTicks() {
+        const ticksGroup = document.getElementById("clockTicks");
+        if (!ticksGroup) return;
+        for (let i = 0; i < 60; i++) {
+          const angle = i * 6;
+          const isHour = i % 5 === 0;
+          const rOuter = 86;
+          const rInner = isHour ? 77 : 82;
+          const rad = (angle - 90) * (Math.PI / 180);
+          const x1 = 110 + rInner * Math.cos(rad);
+          const y1 = 110 + rInner * Math.sin(rad);
+          const x2 = 110 + rOuter * Math.cos(rad);
+          const y2 = 110 + rOuter * Math.sin(rad);
+
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", x1.toFixed(1));
+          line.setAttribute("y1", y1.toFixed(1));
+          line.setAttribute("x2", x2.toFixed(1));
+          line.setAttribute("y2", y2.toFixed(1));
+          line.setAttribute("stroke", isHour ? "#7d1526" : "#b8ab92");
+          line.setAttribute("stroke-width", isHour ? "2.6" : "1.3");
+          line.setAttribute("stroke-linecap", "round");
+          ticksGroup.appendChild(line);
+        }
+      })();
+
+      function spawnRisingLoveText() {
+        const layer = document.getElementById("loveStreamLayer");
+        const shell = document.getElementById("appShell");
+        if (!layer || !shell || currentStage !== 3) return;
+
+        const el = document.createElement("span");
+        el.className = "rising-love-item";
+        el.textContent = "i love you";
+
+        const width = shell.clientWidth || 360;
+        const leftPx = Math.random() * Math.max(40, width - 135) + 12;
+        const fontSize = (Math.random() * 8 + 15).toFixed(1);
+        const duration = (Math.random() * 1.6 + 3.8).toFixed(2);
+        const driftX = ((Math.random() - 0.5) * 34).toFixed(1);
+
+        el.style.left = leftPx.toFixed(1) + "px";
+        el.style.fontSize = fontSize + "px";
+        el.style.setProperty("--dur", duration + "s");
+        el.style.setProperty("--drift-x", driftX + "px");
+
+        layer.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, Number(duration) * 1000 + 250);
+      }
+
+      function initStage3() {
+        const clockPhase = document.getElementById("clockPhase");
+        const lovePhase = document.getElementById("midnightLovePhase");
+        const digitalEl = document.getElementById("digitalTimeReadout");
+        const hourHand = document.getElementById("hourHandGroup");
+        const minuteHand = document.getElementById("minuteHandGroup");
+        const statusEl = document.getElementById("clockStatusText");
+        const loveLayer = document.getElementById("loveStreamLayer");
+
+        clockPhase.style.display = "flex";
+        lovePhase.classList.remove("active");
+        if (loveLayer) loveLayer.innerHTML = "";
+        digitalEl.textContent = "11:59 PM";
+        statusEl.textContent = "jarum jam sedang berputar ke pukul 12:00...";
+
+        const startHourAngle = -30;
+        const startMinAngle = -6;
+        const durationMs = 2400;
+        const startTime = performance.now();
+
+        const animateClock = (now) => {
+          if (currentStage !== 3) return;
+          const elapsed = now - startTime;
+          const t = Math.min(1, elapsed / durationMs);
+          const eased = 1 - Math.pow(1 - t, 3);
+
+          const curHour = startHourAngle + (0 - startHourAngle) * eased;
+          const curMin = startMinAngle + (0 - startMinAngle) * eased;
+
+          hourHand.setAttribute("transform", `translate(110, 110) rotate(${curHour.toFixed(2)})`);
+          minuteHand.setAttribute("transform", `translate(110, 110) rotate(${curMin.toFixed(2)})`);
+
+          if (t < 1) {
+            stage3ClockRaf = requestAnimationFrame(animateClock);
+          } else {
+            digitalEl.textContent = "12:00 AM";
+            statusEl.textContent = "tepat pukul 12 malam";
+
+            setTimeout(() => {
+              if (currentStage !== 3) return;
+              clockPhase.style.display = "none";
+              lovePhase.classList.add("active");
+
+              for (let i = 0; i < 8; i++) {
+                setTimeout(spawnRisingLoveText, i * 110);
+              }
+              stage3LoveInterval = setInterval(spawnRisingLoveText, 240);
+
+              stage3ToStage4Timer = setTimeout(() => {
+                if (currentStage === 3) {
+                  showStage(4);
+                }
+              }, 4600);
+            }, 450);
+          }
+        };
+
+        stage3ClockRaf = requestAnimationFrame(animateClock);
+      }
+
+      document.getElementById("replayBtn").addEventListener("click", () => {
+        tryStartAudio();
+        showStage(1);
+      });
+    })();
+  </script>
+</body>
+</html>
